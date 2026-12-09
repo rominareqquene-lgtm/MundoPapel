@@ -1,0 +1,358 @@
+:root {
+    --mp-azul: #0d47a1;
+    --mp-azul-medio: #1565c0;
+    --mp-celeste: #4fc3f7;
+    --mp-amarillo: #ffc107;
+    --mp-fondo: #f3f8fc;
+    --mp-texto: #1c2b3a;
+    --mp-suave: #5c6b7a;
+}
+
+body {
+    margin: 0;
+    background: var(--mp-fondo);
+    color: var(--mp-texto);
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--mp-azul), var(--mp-celeste), var(--mp-amarillo));
+    z-index: 1080;
+}
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.menu-panel {
+    width: 270px;
+    background: linear-gradient(180deg, #0b3f91 0%, #1565c0 52%, #0a3478 100%);
+    color: #fff;
+}
+
+aside.menu-panel {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-shrink: 0;
+}
+
+.offcanvas.menu-panel {
+    --bs-offcanvas-width: 270px;
+}
+
+.menu-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.4rem 1rem 1.2rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 1.6rem;
+}
+
+.brand small,
+.menu-foot {
+    display: block;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.brand-name {
+    display: block;
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 0.75rem 0.85rem;
+    font-weight: 600;
+}
+
+.menu-link:hover,
+.menu-link.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.menu-link.active {
+    box-shadow: inset 3px 0 0 var(--mp-amarillo);
+}
+
+.menu-foot {
+    margin: auto 0 0;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+}
+
+.contenido-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    border-bottom: 1px solid #e7f1f8;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.topbar strong {
+    letter-spacing: 0.06em;
+    color: var(--mp-azul);
+}
+
+.btn-menu {
+    color: var(--mp-azul);
+    font-size: 1.7rem;
+    line-height: 1;
+    padding: 0 0.15rem;
+}
+
+.contenido {
+    padding: 1.25rem;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.page-header h1,
+.panel-header h2 {
+    margin: 0 0 0.25rem;
+    color: var(--mp-azul);
+    font-size: 1.7rem;
+}
+
+.panel-header h2 {
+    font-size: 1.2rem;
+}
+
+.page-header p,
+.panel-header p,
+.texto-secundario,
+.resultado-conteo {
+    margin: 0;
+    color: var(--mp-suave);
+}
+
+.resultado-conteo {
+    font-size: 0.92rem;
+    margin-bottom: 0.7rem;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.15rem 1.2rem;
+    background: #fff;
+    border-radius: 18px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(21, 101, 192, 0.08);
+    box-shadow: 0 10px 30px rgba(13, 71, 161, 0.08);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    color: inherit;
+    box-shadow: 0 14px 32px rgba(13, 71, 161, 0.14);
+}
+
+.stat-card-alerta {
+    box-shadow: inset 0 4px 0 var(--mp-amarillo), 0 10px 30px rgba(13, 71, 161, 0.08);
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.stat-icon-azul {
+    background: #e3f2fd;
+    color: var(--mp-azul);
+}
+
+.stat-icon-celeste {
+    background: #e1f5fe;
+    color: #0277bd;
+}
+
+.stat-icon-amarillo {
+    background: #fff8e1;
+    color: #f9a825;
+}
+
+.stat-label {
+    font-weight: 700;
+}
+
+.stat-value {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    color: var(--mp-azul);
+}
+
+.stat-help {
+    color: var(--mp-suave);
+    font-size: 0.85rem;
+}
+
+.panel {
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid rgba(21, 101, 192, 0.08);
+    box-shadow: 0 10px 30px rgba(13, 71, 161, 0.08);
+    overflow: hidden;
+}
+
+.panel-header,
+.panel-footer,
+.filtro,
+.form-panel {
+    padding: 1.1rem 1.25rem;
+}
+
+.panel-footer {
+    border-top: 1px solid #e7f1f8;
+    color: var(--mp-suave);
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.85rem 1rem;
+}
+
+.table thead th {
+    background: #e8f4fc;
+    color: var(--mp-azul);
+    font-weight: 700;
+    border-bottom: 0;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    vertical-align: middle;
+}
+
+.link-producto {
+    color: var(--mp-azul);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link-producto:hover {
+    text-decoration: underline;
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    flex-wrap: nowrap;
+}
+
+@media (max-width: 767.98px) {
+    .nombre-producto {
+        max-width: 8.5rem;
+        white-space: normal;
+    }
+}
+
+.form-panel {
+    max-width: 760px;
+}
+
+.btn-primary {
+    --bs-btn-bg: #1565c0;
+    --bs-btn-border-color: #1565c0;
+    --bs-btn-hover-bg: #0d47a1;
+    --bs-btn-hover-border-color: #0d47a1;
+    --bs-btn-active-bg: #0a3a7a;
+    --bs-btn-active-border-color: #0a3a7a;
+    --bs-btn-disabled-bg: #1565c0;
+    --bs-btn-disabled-border-color: #1565c0;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #1565c0;
+    --bs-btn-border-color: #1565c0;
+    --bs-btn-hover-bg: #1565c0;
+    --bs-btn-hover-border-color: #1565c0;
+    --bs-btn-active-bg: #0d47a1;
+    --bs-btn-active-border-color: #0d47a1;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--mp-celeste);
+    box-shadow: 0 0 0 0.2rem rgba(79, 195, 247, 0.28);
+}
+
+.page-link {
+    color: var(--mp-azul-medio);
+}
+
+.page-item.active .page-link {
+    background: var(--mp-azul-medio);
+    border-color: var(--mp-azul-medio);
+}
+
+.alert {
+    border: 0;
+    border-radius: 14px;
+}
+
+@media (min-width: 992px) {
+    .contenido {
+        padding: 2rem 2.25rem;
+    }
+}
